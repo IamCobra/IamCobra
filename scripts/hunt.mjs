@@ -1,4 +1,5 @@
-// Draws a cobra hunting through a real GitHub contribution calendar.
+// Draws a cobra hunting through a real GitHub contribution calendar (hunt-*.svg)
+// and a second one whose body shows which languages the public code is in (notes-*.svg).
 // Usage: node scripts/hunt.mjs <github-user> <output-folder>
 // No dependencies. Set GITHUB_TOKEN to read the calendar through GitHub's API;
 // without it, the public contributions page is read instead.
@@ -13,9 +14,9 @@ const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE:
 
 const THEMES = {
   dark: { cells: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'], text: '#e6edf3', soft: '#9198a1',
-          skin: '#f5b61f', edge: '#2a1a05', band: '#2a1a05', belly: '#fff1c9', tongue: '#ff4b3a' },
+          skin: '#a978ff', edge: '#1c0b3a', band: '#1c0b3a', accent: '#f5b61f', tongue: '#ff4b3a' },
   light: { cells: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'], text: '#1f2328', soft: '#59636e',
-           skin: '#f5b61f', edge: '#2a1a05', band: '#2a1a05', belly: '#fff1c9', tongue: '#d92d1c' },
+           skin: '#9259f5', edge: '#1c0b3a', band: '#1c0b3a', accent: '#f5b61f', tongue: '#d92d1c' },
 };
 
 const n = (x, d = 2) => +x.toFixed(d);
@@ -46,10 +47,19 @@ export function fromHTML(html) {
   return { weeks: Math.max(...days.map((d) => d.c)) + 1, total: days.reduce((s, d) => s + d.count, 0), days };
 }
 
-async function loadCalendar(user, token) {
+async function getJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+}
+
+async function load(user, token) {
   if (token) {
-    const query = `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
-      totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}`;
+    const query = `query($login:String!){user(login:$login){
+      contributionsCollection{contributionCalendar{totalContributions
+        weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
+      repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){
+        nodes{name languages(first:20){edges{size node{name}}}}}}}`;
     try {
       const res = await fetch('https://api.github.com/graphql', {
         method: 'POST',
@@ -57,14 +67,58 @@ async function loadCalendar(user, token) {
         body: JSON.stringify({ query, variables: { login: user } }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return fromGraphQL(await res.json());
+      const json = await res.json();
+      const cal = fromGraphQL(json);
+      const repos = json.data.user.repositories.nodes.map((r) => (
+        { name: r.name, languages: Object.fromEntries(r.languages.edges.map((e) => [e.node.name, e.size])) }));
+      return { cal, repos };
     } catch (e) {
-      console.warn(`API failed (${e.message}), reading the public page instead`);
+      console.log(`::warning::API failed (${e.message}), reading public pages instead`);
     }
   }
-  const res = await fetch(`https://github.com/users/${encodeURIComponent(user)}/contributions`);
+  const login = encodeURIComponent(user);
+  const res = await fetch(`https://github.com/users/${login}/contributions`);
   if (!res.ok) throw new Error(`contributions page: HTTP ${res.status}`);
-  return fromHTML(await res.text());
+  const cal = fromHTML(await res.text());
+  const list = (await getJSON(`https://api.github.com/users/${login}/repos?per_page=100`)).filter((r) => !r.fork);
+  const repos = await Promise.all(list.map(async (r) => ({ name: r.name, languages: await getJSON(r.languages_url) })));
+  return { cal, repos };
+}
+
+// Markup and config are left out, and so are the native shells Flutter generates.
+const NOT_CODE = new Set(['HTML', 'CSS', 'SCSS', 'Shell', 'CMake', 'Nix', 'Dockerfile', 'Makefile', 'Batchfile', 'PowerShell']);
+const FLUTTER_SHELL = new Set(['C++', 'C', 'Swift', 'Kotlin', 'Objective-C', 'Java', 'Ruby']);
+
+export function languageShares(repos, skip) {
+  const sum = {};
+  for (const { name, languages } of repos) {
+    if (name.toLowerCase() === skip.toLowerCase()) continue;       // this profile itself
+    for (const [lang, size] of Object.entries(languages)) {
+      if (NOT_CODE.has(lang) || (languages.Dart && FLUTTER_SHELL.has(lang))) continue;
+      sum[lang] = (sum[lang] ?? 0) + size;
+    }
+  }
+  const all = Object.values(sum).reduce((a, b) => a + b, 0);
+  const sorted = Object.entries(sum).sort((a, b) => b[1] - a[1]).map(([name, size]) => ({ name, share: size / all }));
+  if (sorted.length <= 5) return sorted;
+  return [...sorted.slice(0, 4), { name: 'Other', share: sorted.slice(4).reduce((a, l) => a + l.share, 0) }];
+}
+
+export function habits(days) {
+  const byDate = [...days].sort((a, b) => (a.date < b.date ? -1 : 1));
+  const months = {}, weekdays = Array(7).fill(0);
+  let run = 0, streak = 0;
+  for (const d of byDate) {
+    run = d.count ? run + 1 : 0;
+    streak = Math.max(streak, run);
+    months[d.date.slice(0, 7)] = (months[d.date.slice(0, 7)] ?? 0) + d.count;
+    weekdays[d.r] += d.count;
+  }
+  const [month, monthCount] = Object.entries(months).sort((a, b) => b[1] - a[1])[0];
+  const best = weekdays.indexOf(Math.max(...weekdays));
+  const name = (date, options) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+  return { streak, month: name(`${month}-01`, { month: 'long' }), monthCount,
+           weekday: 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ')[best] };
 }
 
 // ---------- 2. the hunt ----------
@@ -105,13 +159,19 @@ export function planHunt({ weeks, days }) {
     }
   };
   const go = (cost, targets) => {
-    // Ignoring the body is only a last resort for a fully boxed-in cobra.
-    for (const len of [Math.ceil(lenAfter(meals.length)) + 1, 1]) {
+    const reach = (len) => {
       const seen = explore(route, len, weeks);
-      const best = targets.map((k) => seen.get(k)).filter(Boolean).sort((a, b) => cost(a) - cost(b))[0];
+      return { seen, best: targets.map((k) => seen.get(k)).filter(Boolean).sort((a, b) => cost(a) - cost(b))[0] };
+    };
+    for (let tries = 0; tries < 6; tries++) {
+      const { seen, best } = reach(Math.ceil(lenAfter(meals.length)) + 1);
       if (best) return walk(best);
+      // Boxed in by its own body: take the longest detour so the tail can clear the way.
+      const detour = [...seen.values()].at(-1);
+      if (!detour.d) break;
+      walk(detour);
     }
-    throw new Error('the cobra is stuck');
+    walk(reach(1).best);                              // last resort: climb over itself
   };
 
   // Nearest prey first, leaning towards older weeks so the hunt follows the year.
@@ -226,6 +286,11 @@ export function draw(cal, theme) {
   const top = meals.reduce((a, m) => (m.day.count > (a?.count ?? 0) ? m.day : a), null);
   const topDate = top && new Date(`${top.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
   const summary = top ? `${meals.length} active days, biggest catch ${top.count} on ${topDate}` : 'No prey yet';
+  // When the graph is empty of prey: a glow runs through the grid and the cobra calls it a day.
+  const done = meals.length ? f(dist[meals.at(-1).at]) : 1, GLOW = 150;
+  const swap = (on) => (meals.length ? anim('opacity', on ? [0, 1] : [1, 0], [0, done], ' calcMode="discrete"') : '');
+  const finale = meals.length ? `<rect x="${-GLOW}" y="${OY - 4}" width="${GLOW}" height="${ROWS * P + 4}" fill="url(#glow)">${
+    anim('x', [-GLOW, -GLOW, W, W], [0, done, RESET, 1])}</rect>` : '';
   const countWidth = fmt(sum).length * 11 + 8;
 
   const [sx, sy] = [OX + (cal.weeks - 1) * P, OY - 10];
@@ -237,12 +302,14 @@ text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica
 .still{display:none}
 @media (prefers-reduced-motion:reduce){.move{display:none}.still{display:inline}}
 </style>
-<defs><path id="way" d="${d}"/></defs>
+<defs><path id="way" d="${d}"/><linearGradient id="glow"><stop stop-color="${t.accent}" stop-opacity="0"/><stop offset=".7" stop-color="${t.accent}" stop-opacity=".75"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient></defs>
 ${months}
+<g class="move">${finale}</g>
 <g fill="${t.cells[0]}">${empty.replace(/\/>/g, ` width="${CELL}" height="${CELL}" rx="2.5"/>`)}</g>
 <rect x="${OX}" y="${BY}" width="${BW}" height="4" rx="2" fill="${t.cells[0]}"/>
-<text x="${W - OX}" y="${BY + 26}" text-anchor="end">${summary}</text>
 <text x="${OX + countWidth}" y="${BY + 26}">of ${fmt(cal.total)} contributions swallowed</text>
+<g class="move" text-anchor="end"><text x="${W - OX}" y="${BY + 26}">${summary}${swap(false)}</text>${
+  meals.length ? `<text x="${W - OX}" y="${BY + 26}" opacity="0">Full. Now for a long nap.${swap(true)}</text>` : ''}</g>
 <g class="move">
 <g>${prey.replace(/(<rect [^>]*)>/g, `$1 width="${CELL}" height="${CELL}" rx="2.5">`)}</g>
 <rect x="${OX}" y="${BY}" width="0" height="4" rx="2" fill="${t.skin}">${meter || ''}</rect>
@@ -253,6 +320,7 @@ ${months}
 <path d="M20 0H27L31-3M27 0L31 3" fill="none" stroke="${t.tongue}" stroke-width="1.5" stroke-linecap="round"><animate attributeName="opacity" dur="1.1s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;.45;.6;.7;.9"/></path>${HEAD(t)}
 </g></g>
 <g class="still">
+<text x="${W - OX}" y="${BY + 26}" text-anchor="end">${summary}</text>
 <g>${meals.map((m) => `<rect ${at(m.day)} width="${CELL}" height="${CELL}" rx="2.5" fill="${t.cells[m.day.level]}"/>`).join('')}</g>
 <rect x="${OX}" y="${BY}" width="${BW}" height="4" rx="2" fill="${t.skin}"/><g class="count"><text x="${OX}" y="${BY + 27}">${fmt(sum)}</text></g>
 <path d="M${sx - 130} ${sy}H${sx}" stroke="${t.edge}" stroke-width="13" stroke-linecap="round"/><path d="M${sx - 130} ${sy}H${sx}" stroke="${t.skin}" stroke-width="10.5" stroke-linecap="round"/><g transform="translate(${sx} ${sy})">${HEAD(t)}</g>
@@ -261,11 +329,71 @@ ${months}
 `;
 }
 
+// ---------- 4. field notes ----------
+
+export function drawNotes({ days }, languages, theme) {
+  const t = THEMES[theme], W = 640, H = 236, X0 = 74, X1 = 622, MID = 150;
+  const COLORS = [t.skin, t.accent, '#dd4a2c', '#2f9e78', '#e9dcff'];
+  const h = habits(days);
+  const facts = [[`${h.streak} days`, 'longest streak'], [h.month, `best month, ${h.monthCount} contributions`], [h.weekday, 'favourite day to hunt']];
+
+  // The body is one wavy ribbon that narrows into a tail, cut up by language share.
+  const mid = (x) => MID + 9 * Math.sin((x - X0) / 34);
+  const half = (x) => 15 * Math.min(1, ((X1 - x) / 190) ** 0.7);
+  const side = (x, dir) => {
+    const slope = (9 / 34) * Math.cos((x - X0) / 34), l = Math.hypot(1, slope);
+    return [n(x - (dir * half(x) * slope) / l, 1), n(mid(x) + (dir * half(x)) / l, 1)].join(' ');
+  };
+  const ribbon = (a, b) => {
+    const steps = Math.max(2, Math.ceil((b - a) / 5));
+    const xs = Array.from({ length: steps + 1 }, (_, i) => a + ((b - a) * i) / steps);
+    return `M${xs.map((x) => side(x, -1)).join('L')}L${[...xs].reverse().map((x) => side(x, 1)).join('L')}Z`;
+  };
+  const spots = [];
+  let x = X0, segments = '', labels = '', bands = '';
+  languages.forEach(({ name, share }, i) => {
+    const end = i === languages.length - 1 ? X1 : x + share * (X1 - X0);
+    segments += `<path d="${ribbon(x, end)}" fill="${COLORS[i]}"/>`;
+    spots.push({ name, share, x, width: Math.max(30, name.length * 8.4) });
+    x = end;
+  });
+  // Labels start under their own stretch of cobra, then make room for each other from the right.
+  let limit = W - 6;
+  for (const spot of [...spots].reverse()) {
+    spot.x = Math.min(spot.x, limit - spot.width);
+    limit = spot.x - 12;
+  }
+  for (const spot of spots) {
+    labels += `<text class="name" x="${n(spot.x, 1)}" y="202">${spot.name}</text><text x="${n(spot.x, 1)}" y="222">${Math.round(spot.share * 100)}%</text>`;
+  }
+  for (let b = X0 + 40; b < X1 - 24; b += 19) bands += `M${side(b, -1)}L${side(b, 1)}`;
+  const mix = languages.map((l) => `${l.name} ${Math.round(l.share * 100)}%`).join(', ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t">
+<title id="t">Longest streak ${h.streak} days. Best month ${h.month} with ${h.monthCount} contributions. Favourite day ${h.weekday}. Public code: ${mix || 'none yet'}.</title>
+<style>
+text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:${t.soft}}
+.big{font-size:29px;font-weight:600;fill:${t.text}}.name{font-weight:600;fill:${t.text}}
+.tongue{animation:flick 3.4s infinite}@keyframes flick{0%,8%,16%,to{opacity:0}2%,6%,10%,14%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tongue{animation:none}}
+</style>
+${facts.map(([big, small], i) => `<text class="big" x="${[8, 200, 446][i]}" y="38">${big}</text><text x="${[8, 200, 446][i]}" y="62">${small}</text>`).join('\n')}
+${languages.length ? `<path d="${ribbon(X0 - 8, X1)}" fill="${t.edge}" stroke="${t.edge}" stroke-width="4" stroke-linejoin="round"/>${segments}
+<path d="${bands}" stroke="${t.edge}" stroke-width="3.5" fill="none"/>
+<g transform="translate(${X0 - 8} ${n(mid(X0 - 8), 1)}) rotate(195) scale(2.1)"><path class="tongue" d="M20 0H26L29-3M26 0L29 3" fill="none" stroke="${t.tongue}" stroke-width="1.3" stroke-linecap="round"/>${HEAD(t)}</g>
+${labels}` : ''}
+</svg>
+`;
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const [user, out = 'dist'] = process.argv.slice(2);
   if (!user) { console.error('Usage: node scripts/hunt.mjs <github-user> <output-folder>'); process.exit(1); }
-  const cal = await loadCalendar(user, process.env.GITHUB_TOKEN);
+  const { cal, repos } = await load(user, process.env.GITHUB_TOKEN);
+  const languages = languageShares(repos, user);
   await mkdir(out, { recursive: true });
-  for (const theme of Object.keys(THEMES)) await writeFile(`${out}/hunt-${theme}.svg`, draw(cal, theme));
-  console.log(`${user}: ${cal.total} contributions on ${cal.days.filter((d) => d.level).length} days`);
+  for (const theme of Object.keys(THEMES)) {
+    await writeFile(`${out}/hunt-${theme}.svg`, draw(cal, theme));
+    await writeFile(`${out}/notes-${theme}.svg`, drawNotes(cal, languages, theme));
+  }
+  console.log(`${user}: ${cal.total} contributions on ${cal.days.filter((d) => d.level).length} days, ${languages.map((l) => `${l.name} ${Math.round(l.share * 100)}%`).join(', ')}`);
 }

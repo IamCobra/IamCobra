@@ -4,13 +4,13 @@
 @keyframes w{to{transform:rotate(360deg)}}@keyframes d{to{transform:translateX(-80px)}}@keyframes b{to{transform:translateY(-1.5px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <defs><clipPath id="c"><rect width="600" height="300" rx="14"/></clipPath>
-<g id="w"><circle r="19" fill="#1b130a"/><circle r="9" fill="#fff1c9"/><path stroke="#1b130a" stroke-width="3" d="M-9 0H9M0-9V9"/></g></defs>
+<g id="w"><circle r="19" fill="#160a2c"/><circle r="9" fill="#fff1c9"/><path stroke="#160a2c" stroke-width="3" d="M-9 0H9M0-9V9"/></g></defs>
 <g clip-path="url(#c)">
-<path fill="#f5b61f" d="M0 0H600V300H0Z"/><circle cx="466" cy="92" r="54" fill="#fbd568"/>
-<path fill="#e39c0c" d="M0 196C90 150 170 168 250 184S420 140 600 178V240H0Z"/>
-<path fill="#1b130a" d="M0 226H600V300H0Z"/><path class="d" stroke="#fff1c9" stroke-width="6" stroke-dasharray="44 36" d="M0 274H720"/>
+<path fill="#9b6bff" d="M0 0H600V300H0Z"/><circle cx="466" cy="92" r="54" fill="#f5b61f"/>
+<path fill="#7440e0" d="M0 196C90 150 170 168 250 184S420 140 600 178V240H0Z"/>
+<path fill="#160a2c" d="M0 226H600V300H0Z"/><path class="d" stroke="#fff1c9" stroke-width="6" stroke-dasharray="44 36" d="M0 274H720"/>
 <g class="b"><path fill="#c9341f" d="M34 226V194Q36 180 52 178L70 150Q74 144 84 144H124Q134 144 140 152L156 178Q172 182 172 196V226Z"/><path fill="#fff1c9" d="M66 178L80 154H100V178ZM108 178V154H122Q128 154 131 159L143 178Z"/></g>
 <g class="b" style="animation-delay:-.3s"><path fill="#0f5c46" d="M200 226V192Q202 178 220 176L250 174 274 142Q279 136 290 136H334Q346 136 353 144L376 174Q398 178 398 194V226Z"/><path fill="#fff1c9" d="M262 174L284 147H304V174ZM313 174V147H332Q340 147 344 152L361 174Z"/></g>
-<g class="b" style="animation-delay:-.15s"><path fill="#fff1c9" d="M424 226V112Q424 100 436 100H532Q544 100 550 110L570 154Q580 160 580 174V226Z"/><path fill="#1b130a" d="M514 154V116H532Q538 116 541 122L555 154Z"/><path stroke="#d9c48c" stroke-width="4" d="M500 104V222M428 184H496"/></g>
+<g class="b" style="animation-delay:-.15s"><path fill="#fff1c9" d="M424 226V112Q424 100 436 100H532Q544 100 550 110L570 154Q580 160 580 174V226Z"/><path fill="#160a2c" d="M514 154V116H532Q538 116 541 122L555 154Z"/><path stroke="#d9c48c" stroke-width="4" d="M500 104V222M428 184H496"/></g>
 <g id="wheels"><g transform="translate(66 228)"><use href="#w" class="w"/></g><g transform="translate(142 228)"><use href="#w" class="w"/></g><g transform="translate(242 228)"><use href="#w" class="w"/></g><g transform="translate(358 228)"><use href="#w" class="w"/></g><g transform="translate(462 228)"><use href="#w" class="w"/></g><g transform="translate(546 228)"><use href="#w" class="w"/></g></g>
 </g></svg>

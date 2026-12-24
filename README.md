@@ -2,7 +2,9 @@
 
 ### Hey, I'm Cobra, a frontend developer in Denmark 🇩🇰
 
-I've been hunting bugs since 2021, mostly in React, Next.js and TypeScript, with a real database underneath, and lately on a Raspberry Pi with a door attached.
+**I build things for the web. Occasionally, they open doors.**
+
+I've been writing code since 2021, mostly with React, Next.js and TypeScript. So far that has meant webshops, restaurant systems and teaching a Raspberry Pi who to let in.
 
 [LinkedIn](https://www.linkedin.com/in/ikhvan-bajsaluev-a01baa219/) · [YouTube](https://www.youtube.com/@iamcobra5297) · [Email](mailto:Ikhvan95@gmail.com) · Discord: `borzdk`
 
@@ -10,7 +12,7 @@ I've been hunting bugs since 2021, mostly in React, Next.js and TypeScript, with
 
 ## The hunt
 
-This is my real contribution graph. Every green square is a day I contributed, and the cobra grows with each one it swallows. It goes hunting again every night.
+365 days of contributions. One very hungry cobra. This is my real graph, and the hunt is redrawn every night.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IamCobra/IamCobra/output/hunt-dark.svg">
@@ -54,14 +56,41 @@ This is my real contribution graph. Every green square is a day I contributed, a
 
 <br>
 
-## Venom
+## Under the hood
 
-| | |
-|:--|:--|
-| **Main bite** | TypeScript, JavaScript, React, Next.js, Tailwind CSS |
-| **Keeps the data in** | PostgreSQL, Prisma, MongoDB, Node.js, Express |
-| **Also bites in** | C#, Python, Dart and Flutter, Angular, Vue, Three.js |
-| **Carries along** | Docker, Git, Figma, Adobe XD, Postman, VS Code |
+**Frontend**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vue,angular,threejs&amp;theme=dark">
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vue,angular,threejs&amp;theme=light" alt="TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vue, Angular, Three.js">
+</picture>
+
+**Backend and databases**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs,express,postgres,prisma,mongodb,python,cs&amp;theme=dark">
+  <img src="https://skillicons.dev/icons?i=nodejs,express,postgres,prisma,mongodb,python,cs&amp;theme=light" alt="Node.js, Express, PostgreSQL, Prisma, MongoDB, Python, C#">
+</picture>
+
+**Mobile, hardware and tools**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter,dart,raspberrypi,docker,git,figma,xd,postman,vscode&amp;theme=dark">
+  <img src="https://skillicons.dev/icons?i=flutter,dart,raspberrypi,docker,git,figma,xd,postman,vscode&amp;theme=light" alt="Flutter, Dart, Raspberry Pi, Docker, Git, Figma, Adobe XD, Postman, VS Code">
+</picture>
+
+<br>
+
+## Field notes
+
+What the cobra is made of: its body is split by the languages in my public repos, and the numbers cover the last year.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IamCobra/IamCobra/output/notes-dark.svg">
+  <img src="https://raw.githubusercontent.com/IamCobra/IamCobra/output/notes-light.svg" width="100%" alt="My longest streak, best month, favourite day and most used languages">
+</picture>
+
+<br>
 
 <details>
 <summary><b>Shed skins</b>, older projects</summary>
@@ -75,4 +104,9 @@ This is my real contribution graph. Every green square is a day I contributed, a
 
 <br>
 
-> A true cobra never retreats. It only strikes with more precision.
+<p align="center">
+  <img src="assets/sleeping-cobra.svg" width="300" alt="A cobra asleep, coiled around a terminal window">
+</p>
+<p align="center">
+  <sub>Currently digesting my last commit.</sub>
+</p>

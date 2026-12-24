@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-labelledby="t">
+<title id="t">A cobra asleep, coiled around a terminal window</title>
+<style>
+text{font:600 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.z{font:700 22px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#a978ff;animation:z 4.5s ease-out infinite both}
+.breath{animation:b 4.5s ease-in-out infinite}.cur{animation:c 1.2s step-end infinite}
+@keyframes b{50%{transform:translateY(-3px)}}@keyframes c{50%{opacity:0}}
+@keyframes z{0%{opacity:0;transform:none}25%{opacity:1}80%,to{opacity:0;transform:translate(14px,-34px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g fill="none" stroke-linecap="round">
+<path id="b1" stroke="#1c0b3a" stroke-width="38" d="M66 206A174 44 0 0 1 414 206"/><path stroke="#7440e0" stroke-width="33" d="M66 206A174 44 0 0 1 414 206"/>
+<path stroke="#1c0b3a" stroke-width="36" d="M96 176A144 36 0 0 1 384 176"/><path stroke="#7440e0" stroke-width="31" d="M96 176A144 36 0 0 1 384 176"/>
+</g>
+<rect x="122" y="12" width="236" height="180" rx="12" fill="#160a2c" stroke="#a978ff" stroke-width="3"/>
+<path fill="#2c1757" d="M124 40V24a10 10 0 0 1 10-10H346a10 10 0 0 1 10 10V40Z"/>
+<circle cx="140" cy="27" r="5" fill="#dd4a2c"/><circle cx="157" cy="27" r="5" fill="#f5b61f"/><circle cx="174" cy="27" r="5" fill="#2f9e78"/>
+<text x="138" y="68" fill="#f5b61f">$ git push</text><text x="138" y="92" fill="#efe3ff">Everything up-to-date</text><text x="138" y="116" fill="#f5b61f">$</text><rect class="cur" x="155" y="103" width="9" height="16" fill="#efe3ff"/>
+<g fill="none" stroke-linecap="round">
+<path stroke="#1c0b3a" stroke-width="13" d="M66 206C52 222 40 238 18 236"/><path stroke="#a978ff" stroke-width="8" d="M66 206C52 222 40 238 18 236"/>
+<path stroke="#1c0b3a" stroke-width="38" d="M66 206A174 44 0 0 0 414 206"/><path stroke="#a978ff" stroke-width="33" d="M66 206A174 44 0 0 0 414 206"/><path stroke="#1c0b3a" stroke-width="33" stroke-linecap="butt" stroke-dasharray="6 24" stroke-dashoffset="-14" d="M66 206A174 44 0 0 0 414 206"/>
+</g>
+<g class="breath">
+<g fill="none" stroke-linecap="round"><path stroke="#1c0b3a" stroke-width="36" d="M96 176A144 36 0 0 0 384 176"/><path stroke="#a978ff" stroke-width="31" d="M96 176A144 36 0 0 0 384 176"/><path stroke="#1c0b3a" stroke-width="31" stroke-linecap="butt" stroke-dasharray="6 24" stroke-dashoffset="-22" d="M96 176A144 36 0 0 0 384 176"/></g>
+<g transform="translate(262 196) rotate(4)">
+<path fill="#a978ff" stroke="#1c0b3a" stroke-width="3.5" stroke-linejoin="round" d="M66-6C58-34 22-40-6-28-34-26-58-14-58 0S-38 22-8 22C26 34 60 26 66-6Z"/>
+<path fill="none" stroke="#1c0b3a" stroke-width="4" stroke-linecap="round" d="M-38-7q8 8 17 2M-46 10q14 7 28 3M22-20q16 18 2 38M36-20q15 17 3 34"/>
+<circle cx="-52" cy="-2" r="1.8" fill="#1c0b3a"/>
+</g></g>
+<text class="z" x="196" y="164" style="animation-delay:-3s">z</text><text class="z" x="208" y="148" style="animation-delay:-1.5s">z</text><text class="z" x="184" y="174">z</text>
+</svg>

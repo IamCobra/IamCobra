@@ -21,11 +21,11 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Draw the hunt
+      - name: Draw the hunt and the field notes
         run: node scripts/hunt.mjs "$GITHUB_REPOSITORY_OWNER" dist
       - name: Publish to the output branch
         run: |
