@@ -61,22 +61,22 @@ I've been writing code since 2021, mostly with React, Next.js and TypeScript. So
 **Frontend**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vue,angular,threejs&amp;theme=dark">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vue,angular,threejs&amp;theme=light" alt="TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vue, Angular, Three.js">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Creact%2Cnextjs%2Ctailwind%2Cvue%2Cangular%2Cthreejs&amp;theme=dark">
+  <img src="https://skillicons.dev/icons?i=ts%2Cjs%2Creact%2Cnextjs%2Ctailwind%2Cvue%2Cangular%2Cthreejs&amp;theme=light" alt="TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vue, Angular, Three.js">
 </picture>
 
 **Backend and databases**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs,express,postgres,prisma,mongodb,python,cs&amp;theme=dark">
-  <img src="https://skillicons.dev/icons?i=nodejs,express,postgres,prisma,mongodb,python,cs&amp;theme=light" alt="Node.js, Express, PostgreSQL, Prisma, MongoDB, Python, C#">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs%2Cexpress%2Cpostgres%2Cprisma%2Cmongodb%2Cpython%2Ccs&amp;theme=dark">
+  <img src="https://skillicons.dev/icons?i=nodejs%2Cexpress%2Cpostgres%2Cprisma%2Cmongodb%2Cpython%2Ccs&amp;theme=light" alt="Node.js, Express, PostgreSQL, Prisma, MongoDB, Python, C#">
 </picture>
 
 **Mobile, hardware and tools**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter,dart,raspberrypi,docker,git,figma,xd,postman,vscode&amp;theme=dark">
-  <img src="https://skillicons.dev/icons?i=flutter,dart,raspberrypi,docker,git,figma,xd,postman,vscode&amp;theme=light" alt="Flutter, Dart, Raspberry Pi, Docker, Git, Figma, Adobe XD, Postman, VS Code">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter%2Cdart%2Craspberrypi%2Cdocker%2Cgit%2Cfigma%2Cxd%2Cpostman%2Cvscode&amp;theme=dark">
+  <img src="https://skillicons.dev/icons?i=flutter%2Cdart%2Craspberrypi%2Cdocker%2Cgit%2Cfigma%2Cxd%2Cpostman%2Cvscode&amp;theme=light" alt="Flutter, Dart, Raspberry Pi, Docker, Git, Figma, Adobe XD, Postman, VS Code">
 </picture>
 
 <br>
