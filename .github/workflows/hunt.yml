@@ -1,0 +1,40 @@
+name: Cobra hunt
+
+on:
+  schedule:
+    - cron: '17 4 * * *'   # every night
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/hunt.yml']
+
+permissions:
+  contents: write          # publish the drawings to the output branch
+  actions: write           # keep the nightly schedule enabled
+
+concurrency: cobra-hunt
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Draw the hunt
+        run: node scripts/hunt.mjs "$GITHUB_REPOSITORY_OWNER" dist
+      - name: Publish to the output branch
+        run: |
+          cd dist
+          git init -q -b output
+          git add .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'chore: redraw contribution hunt'
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+      - name: Keep the schedule alive
+        # GitHub pauses schedules in public repositories after 60 quiet days.
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/hunt.yml/enable"
+        continue-on-error: true

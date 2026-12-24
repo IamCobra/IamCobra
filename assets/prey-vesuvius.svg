@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img" aria-labelledby="t">
+<title id="t">Mount Vesuvius erupting on a dinner plate</title>
+<style>.s{animation:s 6s ease-in-out infinite alternate}.e{animation:e 2.4s ease-in infinite}.b{animation-delay:-1.2s}.c{animation-delay:-1.8s}
+@keyframes s{to{transform:translate(10px,-6px)}}@keyframes e{0%{transform:translateY(20px);opacity:1}60%{opacity:1}to{transform:translateY(-46px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<clipPath id="c"><rect width="600" height="300" rx="14"/></clipPath>
+<g clip-path="url(#c)">
+<path fill="#c9341f" d="M0 0H600V300H0Z"/><circle cx="300" cy="120" r="150" fill="#dd4a2c"/>
+<g class="s" fill="#f7c9a8"><circle cx="318" cy="50" r="26"/><circle cx="352" cy="36" r="34"/><circle cx="396" cy="30" r="28"/><circle cx="430" cy="22" r="20"/></g>
+<g fill="#f5b61f"><circle class="e" cx="272" cy="70" r="6"/><circle class="e b" cx="300" cy="56" r="8"/><circle class="e c" cx="326" cy="72" r="5"/></g>
+<ellipse cx="300" cy="256" rx="236" ry="30" fill="#8e1f10"/><ellipse cx="300" cy="246" rx="230" ry="30" fill="#fff1c9"/><ellipse cx="300" cy="243" rx="176" ry="19" fill="#ecd9a4"/>
+<path fill="#1b130a" d="M150 244C210 220 240 140 262 88Q300 102 338 88C360 140 390 220 450 244Q300 262 150 244Z"/>
+<path fill="#3a2a1a" d="M338 88C360 140 390 220 450 244Q400 252 340 254C352 200 336 140 318 95Z"/>
+<path fill="#f5b61f" d="M262 88Q300 102 338 88C344 104 334 112 336 134S322 160 320 140 308 118 304 140 312 196 296 198 284 160 282 138 268 134 262 118 258 98 262 88Z"/>
+<g fill="none" stroke="#fff1c9" stroke-width="8" stroke-linecap="round"><path d="M46 130V270M30 130V160Q30 176 46 176T62 160V130M554 270V130C532 140 530 186 536 200H554"/></g>
+</g></svg>

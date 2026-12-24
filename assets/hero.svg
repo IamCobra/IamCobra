@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t">
+<title id="t">The word cobra, written by one long black cobra that rears up and flares its hood at the end</title>
+<style>
+.reveal{stroke-dasharray:1;stroke-dashoffset:0;animation:slither 3.2s cubic-bezier(.45,.05,.35,1) both}
+.head{transform-origin:1062px 262px;animation:rear .7s 2.9s cubic-bezier(.2,1.5,.4,1) both,sway 5s 3.6s ease-in-out infinite}
+.tongue{transform-origin:1062px 150px;animation:flick 3.4s 4s infinite both}
+.lid{opacity:0;animation:blink 5.3s 4.4s infinite}
+@keyframes slither{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rear{from{transform:scale(0,.1)}to{transform:none}}
+@keyframes sway{0%,to{transform:rotate(0)}30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+@keyframes flick{0%,8%,16%,to{transform:scaleY(0)}4%,12%{transform:scaleY(1)}}
+@keyframes blink{0%,3%,to{opacity:0}1%,2%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<path id="s" d="M194 186A60 60 0 1 0 150 290H300A60 60 0 1 0 299.9 290H398Q422 290 422 266V72V230A60 60 0 0 0 482 290A60 60 0 1 0 422 230A60 60 0 0 0 482 290H580Q604 290 604 266V172V240C604 196 628 171 676 176C628 171 604 196 604 240V266Q604 290 628 290H790A60 60 0 1 0 789.9 290A60 60 0 0 0 850 230V172V266Q850 290 874 290H950C1024 290 1062 270 1062 214V170"/>
+<path id="b" d="M194 186A60 60 0 1 0 107.6 272.4M150 290H560M640 290H950C1024 290 1062 270 1062 214M342.4 272.4A60 60 0 1 0 257.6 272.4M422 72V176M524.4 272.4A60 60 0 0 0 482 170M604 184V262M640 178H676M790 170A60 60 0 0 0 747.6 272.4"/>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="420"><path d="M194 186A60 60 0 1 0 150 290H300A60 60 0 1 0 299.9 290H398Q422 290 422 266V72V230A60 60 0 0 0 482 290A60 60 0 1 0 422 230A60 60 0 0 0 482 290H580Q604 290 604 266V172V240C604 196 628 171 676 176C628 171 604 196 604 240V266Q604 290 628 290H790A60 60 0 1 0 789.9 290A60 60 0 0 0 850 230V172V266Q850 290 874 290H950C1024 290 1062 270 1062 214V170" class="reveal" pathLength="1" fill="none" stroke="#fff" stroke-width="60" stroke-linejoin="round" stroke-linecap="round"/></mask>
+<clipPath id="c"><rect width="1200" height="420" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<path fill="#f5b61f" d="M0 0H1200V420H0Z"/>
+<circle cx="1062" cy="158" r="210" fill="#f9c846"/>
+<path fill="#e39c0c" d="M0 330C200 312 420 318 640 326S1040 340 1200 318V420H0Z"/>
+<g mask="url(#m)" fill="none">
+<use href="#s" stroke="#1b130a" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#b" stroke="#f5b61f" stroke-width="42" stroke-dasharray="4 30" stroke-dashoffset="-18"/>
+</g>
+<g class="head">
+<path fill="#1b130a" d="M1044 252C1036 222 968 196 972 128C975 78 1018 44 1062 44S1149 78 1152 128C1156 196 1088 222 1080 252Q1062 268 1044 252Z"/>
+<path fill="#fff1c9" d="M1062 250C1046 244 1010 190 1014 142C1016 112 1036 100 1062 100S1108 112 1110 142C1114 190 1078 244 1062 250Z"/>
+<path stroke="#1b130a" stroke-width="5" d="M1016 162H1108M1023 184H1101M1033 206H1091M1045 228H1079"/>
+<g class="tongue"><path fill="none" stroke="#d92d1c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M1062 146V182L1050 198M1062 182L1074 198"/></g>
+<path fill="#1b130a" d="M1062 58C1096 58 1108 82 1104 106C1100 134 1082 154 1062 154S1024 134 1020 106C1016 82 1028 58 1062 58Z"/>
+<path fill="#f5b61f" d="M1030 98L1054 108C1052 119 1034 118 1030 98ZM1094 98L1070 108C1072 119 1090 118 1094 98Z"/>
+<path fill="#1b130a" d="M1042 103l5 2-2 9-4-1ZM1082 103l-5 2 2 9 4-1Z"/>
+<path class="lid" fill="#1b130a" d="M1026 94H1056V120H1026ZM1068 94H1098V120H1068Z"/>
+<path stroke="#f5b61f" stroke-width="3" stroke-linecap="round" d="M1055 136v3M1069 136v3"/>
+</g>
+</g>
+</svg>
