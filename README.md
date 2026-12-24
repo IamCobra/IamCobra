@@ -1,8 +1,8 @@
 <img src="assets/hero.svg" width="100%" alt="The word cobra, written by one long black cobra that rears up at the end">
 
-### Hey, I'm Cobra. I build for the web from Denmark 🇩🇰
+### Hey, I'm Cobra, a frontend developer in Denmark 🇩🇰
 
-I've been hunting bugs since 2021. Mostly in React, Next.js and TypeScript, with a real database underneath, and lately on a Raspberry Pi with a door attached.
+I've been hunting bugs since 2021, mostly in React, Next.js and TypeScript, with a real database underneath, and lately on a Raspberry Pi with a door attached.
 
 [LinkedIn](https://www.linkedin.com/in/ikhvan-bajsaluev-a01baa219/) · [YouTube](https://www.youtube.com/@iamcobra5297) · [Email](mailto:Ikhvan95@gmail.com) · Discord: `borzdk`
 
